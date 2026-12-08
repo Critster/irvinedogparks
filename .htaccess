@@ -3,6 +3,10 @@ ErrorDocument 404 /index.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# Send everyone to https://irvinedogparks.com (no www)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://irvinedogparks.com/$1 [R=301,L]
 RewriteRule ^$ /index.html [L]
 </IfModule>
 
