@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irvine Dog Parks Association</title>
+<meta name="description" content="The Irvine Dog Parks Association is a community of dog owners working to keep Irvine's dog parks open, safe and well cared for. Join our newsletter.">
+<meta property="og:title" content="Irvine Dog Parks Association">
+<meta property="og:description" content="Keeping Irvine's dog parks open, safe and well cared for. Join our newsletter.">
+<meta property="og:url" content="https://irvinedogparks.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Irvine Dog Parks Association home">
+      <img src="logo.png" alt="" width="40" height="50">
+      <span><strong>Irvine Dog Parks</strong><small>Association</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#status">Park status</a>
+      <a href="#about">About</a>
+      <a href="#history">History</a>
+      <a href="#help">Get involved</a>
+      <a class="btn btn-small" href="#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Fun friends and freedom</p>
+        <h1>Irvine deserves better dog parks. Let's build them together.</h1>
+        <p class="lead">Irvine has an estimated 320,000 residents and one aging dog park. We're local dog owners working with the city to get new parks built and to keep the ones we have in good shape.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#join">Get updates</a>
+          <a class="btn btn-ghost" href="#status">See where things stand</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <div class="hero-card">
+          <div class="logo-track" id="logo-track" tabindex="0" aria-label="IDPA logo in different breeds. Swipe or use the arrows.">
+            <!-- slides are added by the script below -->
+            <img class="logo-slide" src="logos/logo-city-hall.webp" alt="IDPA special edition logo with five dogs at Irvine City Hall" width="390" height="480">
+          </div>
+        </div>
+        <div class="breed-bar">
+          <button class="arrow" id="logo-prev" type="button" aria-label="Previous breed">&#8249;</button>
+          <div class="breed-info">
+            <span class="breed" id="breed-name" aria-live="polite">Special Edition</span>
+            <span class="count" id="breed-count">1 of 32</span>
+          </div>
+          <button class="arrow" id="logo-next" type="button" aria-label="Next breed">&#8250;</button>
+        </div>
+        <a class="btn btn-small buy" id="breed-buy" href="#" hidden>Buy this design</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="status" class="section">
+    <div class="wrap">
+      <h2>Where things stand</h2>
+      <p class="section-lead">Irvine is home to an estimated 320,000 people and just one public dog park, which opened about 25 years ago. <span class="updated">Last updated: <time datetime="2026-12">December 2026</time></span></p>
+      <!-- DRAFT: Crit to confirm where each project stands as of today -->
+      <div class="cards">
+        <article class="card card-photo">
+          <img src="photos/cb-shade.jpg" alt="Torn shade canopy over the benches and memorial tile wall at Central Bark, with warehouses behind the fence" width="1400" height="788">
+          <div class="card-body">
+            <div class="card-head">
+              <h3>Central Bark</h3>
+              <span class="tag tag-warn">Our only dog park</span>
+            </div>
+            <p>Central Bark is tucked away in an industrial area. It has no restrooms, too little parking, and drainage that leaves standing water after every rain. A replacement planned for Oak Creek Community Park was approved in 2024, then set aside.</p>
+            <p><strong>Our position:</strong> Irvine has outgrown a single dog park. The city needs more parks, spread across Irvine, so no neighborhood is left out.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-head">
+              <h3>Great Park</h3>
+              <span class="tag">Next up</span>
+            </div>
+            <p>The city has moved to make the Great Park the site of Irvine's next dog park. In April 2025, Great Park Board Chair Mike Carroll and Vice Chair William Go asked city staff to find sites for a new dog park at the Great Park, one they hope will be "the best dog park in America."</p>
+            <p><strong>Our position:</strong> we welcome it as the first step, not the last.</p>
+          </div>
+        </article>
+        <article class="card card-wide">
+          <div>
+            <div class="card-head">
+              <h3>A dog park plan</h3>
+              <span class="tag">In progress</span>
+            </div>
+            <p>The city set the Oak Creek plan aside in favor of developing a dog park plan for the City of Irvine's General Plan. It was scheduled to come forward in November 2026.</p>
+          </div>
+        </article>
+      </div>
+      <div class="gallery">
+        <h3>Central Bark today</h3>
+        <div class="gallery-grid">
+          <figure><img src="photos/cb-sunset.jpg" alt="Wide view of Central Bark's main lawn at sunset" loading="lazy" width="1400" height="1054"><figcaption>The main lawn at sunset</figcaption></figure>
+          <figure><img src="photos/cb-turf.jpg" alt="Two dogs on a patch of worn turf and bare dirt" loading="lazy" width="1400" height="788"><figcaption>Worn turf in the play area</figcaption></figure>
+          <figure><img src="photos/cb-hole.jpg" alt="Bare dirt and a dug hole beside the benches under a torn shade canopy" loading="lazy" width="1400" height="1054"><figcaption>Bare dirt and holes by the benches</figcaption></figure>
+          <figure><img src="photos/cb-gate.jpg" alt="Close-up of a rusted gate hinge and chain-link fence" loading="lazy" width="1054" height="1400"><figcaption>A rusted gate hinge</figcaption></figure>
+          <figure><img src="photos/cb-bags.jpg" alt="Bag dispenser with a homemade sign asking visitors to take one bag at a time" loading="lazy" width="1054" height="1400"><figcaption>A homemade sign asks visitors to take one bag at a time</figcaption></figure>
+        </div>
+      </div>
+      <figure class="plan">
+        <img src="oak-creek-dog-park-plan.jpg" alt="Approved design for the Oak Creek dog park, with large and small dog areas, shaded paths and a central plaza" width="659" height="657">
+        <figcaption>
+          <h3>What a good neighborhood dog park can look like</h3>
+          <p>In 2024 the city approved this design for a dog park at Oak Creek Community Park, since set aside. It has a large dog area, a separate small dog area, shaded walking paths, seating, and a central plaza, next to parking, playgrounds and a picnic shelter.</p>
+                  </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="section section-alt">
+    <div class="wrap two-col">
+      <div>
+        <h2>Who we are</h2>
+        <p>We're Irvine neighbors who love our dogs and want parks worthy of them. The Irvine Dog Parks Association gives dog owners a friendly, organized and persistent voice at City Hall.</p>
+        <p>We attend council meetings, share accurate updates with our neighbors, and work with city staff and elected officials to get good parks built and well cared for.</p>
+      </div>
+      <div>
+        <h2>Our vision</h2>
+        <p>We want Irvine to be known for dog parks that bring neighbors together. That means:</p>
+        <ul class="checks">
+          <li>At least four dog parks spread across the city, as Irvine promised in 2019</li>
+          <li>Restrooms, parking, shade and drainage that works</li>
+          <li>Separate spaces for large and small dogs</li>
+          <li>Less overcrowding and fewer Animal Control calls</li>
+          <li>Neighbors who know each other, because their dogs do</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" class="section">
+    <div class="wrap">
+      <h2>History</h2>
+      <ol class="timeline">
+        <li>
+          <h3>About 2000: Central Bark opens</h3>
+          <p>Irvine's first public dog park opens in an industrial area, with separate areas for large and small dogs. It's still the city's only one.</p>
+        </li>
+        <li>
+          <h3>2019: A promise of more parks</h3>
+          <p>The city commits publicly to moving Central Bark and adding three more dog parks for a growing population (<em>Orange County Register</em>, April 23, 2019).</p>
+        </li>
+        <li>
+          <h3>Years of flooding</h3>
+          <p>Aging drainage leaves Central Bark muddy and closed after rain, year after year.</p>
+        </li>
+        <li>
+          <h3>2024: Oak Creek is approved</h3>
+          <p>After public meetings and unanimous City Council votes, the Oak Creek Community Park plan, including a new dog park, gets its approved site plan in July 2024. The Irvine Dog Parks Association begins organizing supporters.</p>
+        </li>
+        <li>
+          <h3>2025: The move stalls, and we push back</h3>
+          <p>The funded, approved project is put on hold. Dog owners sign petitions and pack the March 25, 2025 City Council meeting with their leashes. In April, Great Park Board leaders propose a dog park at the Great Park.</p>
+        </li>
+        <li>
+          <h3>2026: A citywide plan</h3>
+          <p>The city sets the Oak Creek plan aside in favor of adding a dog park plan to the General Plan, and moves to put the next dog park at the Great Park.</p>
+        </li>
+        <li>
+          <h3>Today</h3>
+          <p>We're keeping dog owners informed and making sure the city hears from them as new dog parks are planned.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="help" class="section section-alt">
+    <div class="wrap">
+      <h2>How you can help</h2>
+      <div class="cards cards-3">
+        <article class="card">
+          <h3>Get updates</h3>
+          <p>Our newsletter brings park news, council dates and quick ways to make a difference.</p>
+          <a href="#join">Sign up</a>
+        </article>
+        <article class="card">
+          <h3>Speak up</h3>
+          <p>When a dog park decision is coming up, we'll tell you how to send a comment, email council members, or show up in person.</p>
+        </article>
+        <article class="card">
+          <h3>Lend a hand</h3>
+          <p>Have some time or a skill to share? We'd love your help.</p>
+          <a href="mailto:info@irvinedogparks.com?subject=Volunteering%20with%20IDPA">Tell us you're interested</a>
+        </article>
+      </div>
+      <div class="donate">
+        <div>
+          <h3>Support our work</h3>
+          <p>Your support pays for printing, events and outreach. We're not yet a registered nonprofit, so donations aren't tax-deductible for now.</p>
+        </div>
+        <!-- TODO: replace DONATE_URL with a Stripe Payment Link, PayPal or Zeffy page -->
+        <a class="btn" href="DONATE_URL">Donate</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="section join">
+    <div class="wrap join-inner">
+      <div>
+        <h2>Get dog park updates</h2>
+        <p>A short email when something matters: park news, council meetings and easy ways to help. No spam, and you can unsubscribe any time.</p>
+      </div>
+      <!-- TODO: replace with your Brevo signup form (Brevo > Contacts > Forms > your form > Share > Embed, use the HTML version) -->
+      <form class="signup" action="NEWSLETTER_FORM_ACTION" method="post">
+        <div class="row">
+          <label>First name<input type="text" name="fields[first_name]" autocomplete="given-name"></label>
+          <label>Email<input type="email" name="email_address" required autocomplete="email"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="fields[irvine_resident]" value="yes"> I live in Irvine</label>
+        <button class="btn" type="submit">Keep me posted</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>Irvine Dog Parks Association</strong>
+      <p>Irvine, California · <a href="mailto:info@irvinedogparks.com">info@irvinedogparks.com</a></p>
+    </div>
+    <!-- Network: add OCDogParks.com, SoCalDogParks.com, UnitedDogParks.com and GoDog.app links here when they launch -->
+    <nav class="network" aria-label="Dog park network">
+      <span>Dog park network</span>
+      <a href="https://irvinedogparks.com/" aria-current="page">Irvine</a>
+    </nav>
+    <p class="fine">© <span id="year">2026</span> Irvine Dog Parks Association</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="66" rx="22" ry="19"/>
+    <ellipse cx="24" cy="40" rx="9" ry="12" transform="rotate(-20 24 40)"/>
+    <ellipse cx="40" cy="25" rx="9" ry="12"/>
+    <ellipse cx="60" cy="25" rx="9" ry="12"/>
+    <ellipse cx="76" cy="40" rx="9" ry="12" transform="rotate(20 76 40)"/>
+  </symbol>
+</svg>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+{
+  // Breed logo carousel. Edit names or order here.
+  // To sell a design later, put its store link as the third item, e.g. ["pug","Pug","https://..."]
+  const breeds = [
+    ["city-hall","Special Edition"], ["basenji","Basenji"], ["corgi","Corgi"], ["bernedoodle","Bernedoodle"], ["goldendoodle","Goldendoodle"], ["labradoodle","Labradoodle"], ["chow-chow","Chow Chow"], ["samoyed","Samoyed"], ["italian-greyhound","Italian Greyhound"], ["chihuahua","Chihuahua"], ["maltipoo","Maltipoo"], ["dobermann","Dobermann"], ["mutt","Mutt"], ["belgian-shepherd","Belgian Shepherd"], ["cirneco","Cirneco dell’Etna"], ["french-bulldog","French Bulldog"], ["beagle","Beagle"], ["rottweiler","Rottweiler"], ["dachshund","Dachshund"], ["german-shepherd","German Shepherd"], ["xoloitzcuintli","Xoloitzcuintli"], ["boston-terrier","Boston Terrier"], ["boxer","Boxer"], ["golden","Golden Retriever"], ["great-dane","Great Dane"],
+    ["pug","Pug"], ["husky","Siberian Husky"],
+    ["greyhound","Greyhound"], ["bernese","Bernese Mountain Dog"], ["lab","Pointer"],
+    ["shiba-inu","Shiba Inu"], ["pointer","Labrador Retriever"]
+  ];
+  const track = document.getElementById("logo-track");
+  const nameEl = document.getElementById("breed-name");
+  const countEl = document.getElementById("breed-count");
+  const buy = document.getElementById("breed-buy");
+  if (track) {
+    breeds.slice(1).forEach(([file, label]) => {
+      const i = new Image();
+      i.className = "logo-slide"; i.width = 390; i.height = 480; i.loading = "lazy";
+      i.alt = "IDPA logo with a " + label; i.src = "logos/logo-" + file + ".webp";
+      track.appendChild(i);
+    });
+    const slides = [...track.children];
+    let current = 0;
+    const show = n => {
+      current = n;
+      nameEl.textContent = breeds[n][1];
+      countEl.textContent = (n + 1) + " of " + breeds.length;
+      const url = breeds[n][2];
+      buy.hidden = !url;
+      if (url) buy.href = url;
+    };
+    const go = n => {
+      n = (n + slides.length) % slides.length;
+      track.scrollTo({ left: slides[n].offsetLeft, behavior: "smooth" });
+    };
+    let t;
+    track.addEventListener("scroll", () => {
+      clearTimeout(t);
+      t = setTimeout(() => show(Math.round(track.scrollLeft / track.clientWidth)), 60);
+    });
+    document.getElementById("logo-prev").addEventListener("click", () => go(current - 1));
+    document.getElementById("logo-next").addEventListener("click", () => go(current + 1));
+    track.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+    });
+    show(0);
+  }
+}
+</script>
+</body>
+</html>
