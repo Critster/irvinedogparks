@@ -2,4 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/
-    - /bin/cp -R index.html styles.css logo.png favicon.svg oak-creek-dog-park-plan.jpg logos photos $DEPLOYPATH
+    - /bin/cp -R index.html styles.css logo.png favicon.svg oak-creek-dog-park-plan.jpg robots.txt .htaccess logos photos $DEPLOYPATH
