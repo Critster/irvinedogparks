@@ -22,6 +22,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#status">Park status</a>
       <a href="#about">About</a>
+      <a href="#team" class="team-link" hidden>Our team</a>
       <a href="#history">History</a>
       <a href="#help">Get involved</a>
       <a class="btn btn-small" href="#join">Join</a>
@@ -142,6 +143,14 @@
     </div>
   </section>
 
+  <section id="team" class="section" hidden>
+    <div class="wrap">
+      <h2>Our team</h2>
+      <p class="section-lead">The volunteers on the IDPA board.</p>
+      <div class="team-grid" id="team-grid"></div>
+    </div>
+  </section>
+
   <section id="history" class="section">
     <div class="wrap">
       <h2>History</h2>
@@ -259,6 +268,33 @@
     <ellipse cx="76" cy="40" rx="9" ry="12" transform="rotate(20 76 40)"/>
   </symbol>
 </svg>
+<script>
+{
+  // Board members. Add one entry per person; the section and its menu link appear once this list has someone in it.
+  // photo: put a square image in the team/ folder, e.g. "team/crit.jpg". Leave it "" to show initials instead.
+  const team = [
+    // { name: "Full Name", role: "President", photo: "team/name.jpg", bio: "A few sentences about them and their dogs." },
+  ];
+  const grid = document.getElementById("team-grid");
+  if (team.length && grid) {
+    document.getElementById("team").hidden = false;
+    document.querySelectorAll(".team-link").forEach(a => a.hidden = false);
+    team.forEach(m => {
+      const card = document.createElement("article");
+      card.className = "member";
+      const pic = m.photo
+        ? Object.assign(document.createElement("img"), { src: m.photo, alt: m.name, width: 112, height: 112, loading: "lazy" })
+        : Object.assign(document.createElement("div"), { className: "initials", textContent: m.name.split(" ").map(w => w[0]).slice(0, 2).join("") });
+      pic.classList.add("member-photo");
+      const h = document.createElement("h3"); h.textContent = m.name;
+      const r = document.createElement("p"); r.className = "member-role"; r.textContent = m.role || "";
+      const b = document.createElement("p"); b.textContent = m.bio || "";
+      card.append(pic, h, r, b);
+      grid.appendChild(card);
+    });
+  }
+}
+</script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script>
 {

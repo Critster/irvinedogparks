@@ -129,3 +129,10 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)} h2{font-size:clamp(1.6rem,3.5vw,2.2rem)} 
 .gallery figure{margin:0; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden}
 .gallery img{width:100%; height:170px; object-fit:cover; display:block}
 .gallery figcaption{padding:8px 10px; font-size:.88rem; color:var(--muted)}
+.team-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:22px; margin-top:28px}
+.member{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px; text-align:center}
+.member-photo{width:112px; height:112px; border-radius:50%; object-fit:cover; display:block; margin:0 auto 14px; border:4px solid var(--leaf)}
+.initials{display:grid; place-items:center; background:var(--sand); color:var(--green); font:700 2rem Georgia,"Times New Roman",serif}
+.member h3{margin:0}
+.member-role{color:var(--accent); font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; margin:.2em 0 .7em}
+.member p:last-child{color:var(--muted); font-size:.95rem; margin:0; text-align:left}
