@@ -136,3 +136,4 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)} h2{font-size:clamp(1.6rem,3.5vw,2.2rem)} 
 .member h3{margin:0}
 .member-role{color:var(--accent); font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; margin:.2em 0 .7em}
 .member p:last-child{color:var(--muted); font-size:.95rem; margin:0; text-align:left}
+
