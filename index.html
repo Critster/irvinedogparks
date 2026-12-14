@@ -10,7 +10,8 @@
 <meta property="og:description" content="Keeping Irvine's dog parks open, safe and well cared for. Join our newsletter.">
 <meta property="og:url" content="https://irvinedogparks.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -229,22 +230,46 @@
         <h2>Get dog park updates</h2>
         <p>A short email when something matters: park news, council meetings and easy ways to help. No spam, and you can unsubscribe any time.</p>
       </div>
-      <!-- TODO: replace with your Brevo signup form (Brevo > Contacts > Forms > your form > Share > Embed, use the HTML version) -->
-      <!-- Temporary until the Brevo form is ready. The original form is kept below, commented out. -->
-      <div class="signup">
-        <p>Email us and we'll add you to the list.</p>
-        <a class="btn" href="mailto:info@irvinedogparks.com?subject=Add%20me%20to%20the%20IDPA%20newsletter&amp;body=Name%3A%20%0AI%20live%20in%20Irvine%3A%20yes%2Fno">Keep me posted</a>
-      </div>
-      <!--
-      <form class="signup" action="NEWSLETTER_FORM_ACTION" method="post">
-        <div class="row">
-          <label>First name<input type="text" name="fields[first_name]" autocomplete="given-name"></label>
-          <label>Email<input type="email" name="email_address" required autocomplete="email"></label>
+      <!-- Brevo signup form (styled in styles.css under "Brevo signup") -->
+      <div class="sib-form signup">
+        <div id="sib-form-container" class="sib-form-container">
+          <div id="error-message" role="alert" aria-atomic="true" class="sib-form-message-panel">
+            <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
+              <span class="sib-form-message-panel__inner-text">Your signup didn't go through. Please try again.</span>
+            </div>
+          </div>
+          <div id="success-message" role="status" aria-atomic="true" class="sib-form-message-panel">
+            <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
+              <span class="sib-form-message-panel__inner-text">Thanks, you're on the list! Look for dog park updates in your inbox.</span>
+            </div>
+          </div>
+          <div id="sib-container" class="sib-container--large sib-container--vertical">
+            <form id="sib-form" method="POST" action="https://666b2ef0.sibforms.com/serve/MUIFAFJSYbkf714rulBbfJFHAnVNClH6h_BjO6P0zvYYF4jJZP_I4Z3fu4kdarMjVqaeppQBP13NT4Q-o5nm-3Qv08b_B2ky_MSNMuUVK3lrU6uNm83OMSngnRmhZkGyLBQr-368ZdtGskUVmuEI3RnBaZzWjepj-agaZhJZVHI_OzY_wCy4UlxfiLEOBQ7cTSlz_S_7t6FoqjUM" data-type="subscription">
+              <h3 class="signup-title">IDPA Newsletter</h3>
+              <div class="sib-input sib-form-block">
+                <div class="form__entry entry_block">
+                  <div class="form__label-row">
+                    <label class="entry__label" for="EMAIL" data-required="*">Email address</label>
+                    <div class="entry__field">
+                      <input aria-describedby="sib-field-1dd615af296d870d5747f80be6de3169-3-help" class="input" type="email" id="EMAIL" name="EMAIL" autocomplete="email" value="" placeholder="you@example.com" data-required="true" required>
+                    </div>
+                  </div>
+                  <div id="sib-field-1dd615af296d870d5747f80be6de3169-3-error" class="entry__error entry__error--primary"></div>
+                  <div id="sib-field-1dd615af296d870d5747f80be6de3169-3-help" class="entry__specification">No spam. Unsubscribe any time.</div>
+                </div>
+              </div>
+              <div class="sib-form-block">
+                <button class="btn sib-form-block__button sib-form-block__button-with-loader" form="sib-form" type="submit">
+                  <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/></svg>
+                  Keep me posted
+                </button>
+              </div>
+              <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="locale" value="en">
+            </form>
+          </div>
         </div>
-        <label class="check"><input type="checkbox" name="fields[irvine_resident]" value="yes"> I live in Irvine</label>
-        <button class="btn" type="submit">Keep me posted</button>
-      </form>
-      -->
+      </div>
     </div>
   </section>
 
@@ -352,5 +377,19 @@
   }
 }
 </script>
+<!-- Brevo form scripts -->
+<script>
+  window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
+  window.LOCALE = 'en';
+  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "Please enter a valid email address.";
+  window.REQUIRED_ERROR_MESSAGE = "Please enter your email address.";
+  window.GENERIC_INVALID_MESSAGE = "The information provided is invalid. Please review the field format and try again.";
+  window.INVALID_NUMBER = "The information provided is invalid. Please review the field format and try again.";
+  window.INVALID_DATE = "Please enter a valid date";
+  window.REQUIRED_MULTISELECT_MESSAGE = 'Please select at least 1 option';
+  window.translation = { common: { selectedList: '{quantity} list selected', selectedLists: '{quantity} lists selected', selectedOption: '{quantity} selected', selectedOptions: '{quantity} selected' } };
+  var AUTOHIDE = Boolean(1);
+</script>
+<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 </body>
 </html>

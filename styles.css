@@ -138,3 +138,26 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)} h2{font-size:clamp(1.6rem,3.5vw,2.2rem)} 
 .member-role{color:var(--accent); font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; margin:.2em 0 .7em}
 .member p:last-child{color:var(--muted); font-size:.95rem; margin:0; text-align:left}
 
+
+/* ---------- Brevo signup (overrides Brevo's default grey styles) ---------- */
+.sib-form.signup{font-family:inherit; text-align:left; background:#fff; padding:24px}
+.sib-form #sib-container{max-width:none; padding:0; background:transparent; border:0; border-radius:0; text-align:left}
+.sib-form .signup-title{font-family:Georgia,"Times New Roman",serif; color:var(--green); font-size:1.4rem; margin:0 0 14px}
+.sib-form .sib-form-block{padding:0; margin:0 0 14px}
+.sib-form .entry__label{display:block; font-family:inherit; font-weight:600; font-size:.95rem; color:var(--ink); margin-bottom:6px}
+.sib-form .entry__label[data-required="*"]::after{content:none}
+.sib-form .entry__field{border:0; background:none; box-shadow:none; margin:0}
+.sib-form .entry__field:focus-within{box-shadow:none}
+.sib-form #sib-container input.input{width:100%; box-sizing:border-box; font:inherit; font-size:1rem; color:var(--ink); padding:.75em .9em; height:auto; border:1px solid var(--line); border-radius:10px; background:#fff}
+.sib-form #sib-container input.input:focus{outline:3px solid #cfe0d5; border-color:var(--green)}
+.sib-form #sib-container input::placeholder{font-family:inherit; color:#9aa59e}
+.sib-form .entry__specification{font-size:.85rem; color:var(--muted); margin-top:6px}
+.sib-form .entry__error{font-size:.9rem; color:#8a1f1f; background:none; border:0; padding:0; margin-top:6px}
+.sib-form .sib-form-block__button{width:100%; display:flex; align-items:center; justify-content:center; gap:8px; font-size:1.05rem; text-align:center}
+.sib-form .sib-form-block__button svg{width:18px; height:18px; fill:currentColor}
+.sib-form .sib-hide-loader-icon{display:none}
+.sib-form .input--hidden{display:none !important}
+.sib-form .sib-form-message-panel{display:none; font-family:inherit; font-size:1rem; border-radius:10px; padding:12px 14px; margin:0 0 14px; max-width:none; border:1px solid}
+#success-message.sib-form-message-panel{color:var(--green-dark); background:#eef6dc; border-color:var(--leaf)}
+#error-message.sib-form-message-panel{color:#661d1d; background:#ffeded; border-color:#e88}
+.sib-form form > .sib-form-block:last-of-type{margin-bottom:0}
