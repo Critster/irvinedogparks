@@ -165,3 +165,13 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)} h2{font-size:clamp(1.6rem,3.5vw,2.2rem)} 
 .hero-quote p{font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:1.35rem; color:var(--green); margin:0 0 4px}
 .hero-quote footer{font-size:.9rem; color:var(--muted)}
 .hero-quote footer::before{content:"\2014\00a0"}
+
+.visit{border-top:1px solid var(--line)}
+.visit .card h3{margin:0 0 10px}
+.hours{border-collapse:collapse; width:100%; margin-bottom:6px}
+.hours th,.hours td{text-align:left; padding:6px 0; border-bottom:1px solid var(--line); font-size:.95rem; vertical-align:top}
+.hours th{font-weight:600; padding-right:12px}
+.rules{margin:0 0 .8em; padding-left:1.1em; font-size:.95rem}
+.rules li{margin-bottom:4px}
+.hours td{white-space:nowrap}
+.visit .card p{font-size:.95rem}
