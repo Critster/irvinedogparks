@@ -11,11 +11,12 @@
 <meta property="og:url" content="https://irvinedogparks.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="styles.css?v=2026-12-16">
+  <link rel="stylesheet" href="styles.css?v=2026-12-16b">
 </head>
 <body>
 
 <header class="site-header">
+  <a class="status-pill" id="status-pill" href="#visit" hidden><span class="status-dot"></span><span id="status-pill-text"></span><span class="status-more">Hours &amp; rules</span></a>
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="Irvine Dog Parks Association home">
       <img src="logo.png" alt="" width="39" height="48">
@@ -402,24 +403,33 @@
   };
   const status = ({ date, mins }) => {
     const today = hoursFor(date);
-    if (today && mins >= today[0] && mins < today[1]) return { open: true, text: "Open now", next: "Closes at " + fmt(today[1]) + " tonight." };
+    if (today && mins >= today[0] && mins < today[1]) return { open: true, text: "Open now", next: "Closes at " + fmt(today[1]) + " tonight.", short: "Open until " + fmt(today[1]) };
     const maint = isMaintenance(date);
     for (let k = 0; k < 8; k++) {
       const d = new Date(date.getTime() + k * 864e5), h = hoursFor(d);
       if (!h || (k === 0 && mins >= h[0])) continue;
       const when = k === 0 ? "today" : k === 1 ? "tomorrow" : DAYS[d.getUTCDay()];
-      return { open: false, text: maint ? "Closed today for monthly maintenance" : "Closed now", next: "Opens " + when + " at " + fmt(h[0]) };
+      return { open: false, text: maint ? "Closed today for monthly maintenance" : "Closed now", next: "Opens " + when + " at " + fmt(h[0]), short: "Closed, opens " + (k > 1 ? when : "") + (k > 1 ? " " : "") + (k === 1 ? "tomorrow " : "") + fmt(h[0]) };
     }
   };
   window.centralBarkStatus = status;
   const box = document.getElementById("park-status");
-  if (box) {
+  const pill = document.getElementById("status-pill");
+  if (box || pill) {
     const update = () => {
       const s = status(irvineNow());
-      box.hidden = false;
-      box.classList.toggle("is-open", s.open);
-      document.getElementById("park-status-state").textContent = s.text;
-      document.getElementById("park-status-next").textContent = s.next;
+      if (box) {
+        box.hidden = false;
+        box.classList.toggle("is-open", s.open);
+        document.getElementById("park-status-state").textContent = s.text;
+        document.getElementById("park-status-next").textContent = s.next;
+      }
+      if (pill) {
+        pill.hidden = false;
+        pill.classList.toggle("is-open", s.open);
+        document.getElementById("status-pill-text").textContent = "Central Bark: " + s.short;
+        pill.title = "Central Bark is " + (s.open ? "open now. " : "closed now. ") + s.next + ". Based on posted hours; check the city for rain closures.";
+      }
     };
     update();
     setInterval(update, 60000);
