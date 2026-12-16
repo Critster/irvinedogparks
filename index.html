@@ -145,7 +145,11 @@
         </article>
         <article class="card">
           <h3>Is it open today?</h3>
-          <p>The city posts rain and other closures on its Field Conditions page, which lists Central Bark.</p>
+          <div class="park-status" id="park-status" hidden>
+            <p class="park-status-state" id="park-status-state"></p>
+            <p class="park-status-next" id="park-status-next"></p>
+          </div>
+          <p>This is based on the posted hours and doesn't show rain or other unplanned closures. The city posts those on its Field Conditions page, which lists Central Bark.</p>
           <p><a class="btn btn-small" href="https://cityofirvine.gov/athletics-sports/field-conditions" target="_blank" rel="noopener">Check today's status</a></p>
           <p>Or call the city's field conditions line: <a href="tel:+19497246833">949-724-MUDD</a> (6833)</p>
         </article>
@@ -363,6 +367,55 @@
       card.append(pic, h, r, b);
       grid.appendChild(card);
     });
+  }
+}
+</script>
+<script>
+{
+  // Central Bark open/closed status, from the posted hours, in Irvine (Pacific) time.
+  // Open 6:30 a.m. to 10 p.m., Wednesdays 4 p.m. to 10 p.m., closed the 2nd Wednesday of each month.
+  const OPEN = 6 * 60 + 30, WED_OPEN = 16 * 60, CLOSE = 22 * 60;
+  const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const fmt = m => {
+    const h = Math.floor(m / 60), min = m % 60, h12 = h % 12 || 12;
+    return h12 + (min ? ":" + String(min).padStart(2, "0") : "") + (h < 12 ? " a.m." : " p.m.");
+  };
+  // Opening hours for a calendar date (UTC fields used as a plain date), or null if closed all day.
+  const hoursFor = d => {
+    if (d.getUTCDay() !== 3) return [OPEN, CLOSE];
+    const date = d.getUTCDate();
+    return date >= 8 && date <= 14 ? null : [WED_OPEN, CLOSE];
+  };
+  const isMaintenance = d => d.getUTCDay() === 3 && d.getUTCDate() >= 8 && d.getUTCDate() <= 14;
+  const irvineNow = () => {
+    const p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach(x => p[x.type] = +x.value);
+    return { date: new Date(Date.UTC(p.year, p.month - 1, p.day)), mins: (p.hour % 24) * 60 + p.minute };
+  };
+  const status = ({ date, mins }) => {
+    const today = hoursFor(date);
+    if (today && mins >= today[0] && mins < today[1]) return { open: true, text: "Open now", next: "Closes at " + fmt(today[1]) + " tonight." };
+    const maint = isMaintenance(date);
+    for (let k = 0; k < 8; k++) {
+      const d = new Date(date.getTime() + k * 864e5), h = hoursFor(d);
+      if (!h || (k === 0 && mins >= h[0])) continue;
+      const when = k === 0 ? "today" : k === 1 ? "tomorrow" : DAYS[d.getUTCDay()];
+      return { open: false, text: maint ? "Closed today for monthly maintenance" : "Closed now", next: "Opens " + when + " at " + fmt(h[0]) };
+    }
+  };
+  window.centralBarkStatus = status;
+  const box = document.getElementById("park-status");
+  if (box) {
+    const update = () => {
+      const s = status(irvineNow());
+      box.hidden = false;
+      box.classList.toggle("is-open", s.open);
+      document.getElementById("park-status-state").textContent = s.text;
+      document.getElementById("park-status-next").textContent = s.next;
+    };
+    update();
+    setInterval(update, 60000);
   }
 }
 </script>

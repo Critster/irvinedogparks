@@ -175,3 +175,11 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)} h2{font-size:clamp(1.6rem,3.5vw,2.2rem)} 
 .rules li{margin-bottom:4px}
 .hours td{white-space:nowrap}
 .visit .card p{font-size:.95rem}
+.park-status{border-radius:12px; padding:10px 14px; margin:0 0 14px; background:#f6eeee; border:1px solid #e3c4c4}
+.park-status.is-open{background:#eef6dc; border-color:var(--leaf)}
+.visit .card .park-status p{margin:0}
+.visit .card .park-status-state{font-weight:700; font-size:1.05rem; color:#8a2a2a; display:flex; align-items:center; gap:8px}
+.park-status.is-open .park-status-state{color:var(--green-dark)}
+.park-status-state::before{content:""; width:10px; height:10px; border-radius:50%; background:#c0392b; flex:none}
+.park-status.is-open .park-status-state::before{background:var(--accent)}
+.visit .card .park-status-next{color:var(--ink)}
