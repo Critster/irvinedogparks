@@ -183,3 +183,17 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)} h2{font-size:clamp(1.6rem,3.5vw,2.2rem)} 
 .park-status-state::before{content:""; width:10px; height:10px; border-radius:50%; background:#c0392b; flex:none}
 .park-status.is-open .park-status-state::before{background:var(--accent)}
 .visit .card .park-status-next{color:var(--ink)}
+
+/* At-a-glance dog park status bar at the top of the page (scrolls away). Built to hold more parks. */
+.parks-bar{background:var(--sand); border-bottom:1px solid var(--line); font-size:.85rem}
+.parks-bar-inner{display:flex; align-items:center; justify-content:center; gap:10px 14px; flex-wrap:wrap; padding-top:7px; padding-bottom:7px}
+.parks-bar-label{color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.06em; font-size:.75rem}
+.parks-list{list-style:none; margin:0; padding:0; display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+.park-chip{display:inline-flex; align-items:center; gap:7px; padding:.25em .85em; border-radius:999px; text-decoration:none; white-space:nowrap; background:#f6eeee; border:1px solid #e3c4c4; color:#8a2a2a !important}
+.park-chip strong{color:var(--ink)}
+.park-chip.is-open{background:#eef6dc; border-color:var(--leaf); color:var(--green-dark) !important}
+.status-dot{width:9px; height:9px; border-radius:50%; background:#c0392b; flex:none}
+.park-chip.is-open .status-dot{background:var(--accent)}
+.park-chip-future{background:transparent; border:1px dashed #b9c4b0; color:var(--muted) !important}
+.park-chip:hover{filter:brightness(.97)}
+@media (max-width:520px){.parks-bar-label{display:none}}
