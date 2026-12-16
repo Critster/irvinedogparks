@@ -11,12 +11,22 @@
 <meta property="og:url" content="https://irvinedogparks.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="styles.css?v=2026-12-16b">
+  <link rel="stylesheet" href="styles.css?v=2026-12-16c">
 </head>
 <body>
 
+<div class="parks-bar" aria-label="Irvine dog parks today">
+  <div class="wrap parks-bar-inner">
+    <span class="parks-bar-label">Irvine dog parks today</span>
+    <ul class="parks-list">
+      <!-- One <li> per park. Add new parks here as they open. -->
+      <li><a class="park-chip" id="status-pill" href="#visit"><span class="status-dot"></span><strong>Central Bark</strong> <span id="status-pill-text">Hours &amp; status</span></a></li>
+      <li><a class="park-chip park-chip-future" href="#status">More parks on the way</a></li>
+    </ul>
+  </div>
+</div>
+
 <header class="site-header">
-  <a class="status-pill" id="status-pill" href="#visit" hidden><span class="status-dot"></span><span id="status-pill-text"></span><span class="status-more">Hours &amp; rules</span></a>
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="Irvine Dog Parks Association home">
       <img src="logo.png" alt="" width="39" height="48">
@@ -425,9 +435,8 @@
         document.getElementById("park-status-next").textContent = s.next;
       }
       if (pill) {
-        pill.hidden = false;
         pill.classList.toggle("is-open", s.open);
-        document.getElementById("status-pill-text").textContent = "Central Bark: " + s.short;
+        document.getElementById("status-pill-text").textContent = s.short;
         pill.title = "Central Bark is " + (s.open ? "open now. " : "closed now. ") + s.next + ". Based on posted hours; check the city for rain closures.";
       }
     };
