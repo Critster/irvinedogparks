@@ -157,6 +157,8 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)} h2{font-size:clamp(1.6rem,3.5vw,2.2rem)} 
 .sib-form .sib-form-block__button svg{width:18px; height:18px; fill:currentColor}
 .sib-form .sib-hide-loader-icon{display:none}
 .sib-form .input--hidden{display:none !important}
+.sib-form .sib-captcha{min-height:65px}
+.sib-form .cf-turnstile{max-width:100%}
 .sib-form .sib-form-message-panel{display:none; font-family:inherit; font-size:1rem; border-radius:10px; padding:12px 14px; margin:0 0 14px; max-width:none; border:1px solid}
 #success-message.sib-form-message-panel{color:var(--green-dark); background:#eef6dc; border-color:var(--leaf)}
 #error-message.sib-form-message-panel{color:#661d1d; background:#ffeded; border-color:#e88}
