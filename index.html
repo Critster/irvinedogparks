@@ -160,6 +160,7 @@
           <div class="park-status" id="park-status" hidden>
             <p class="park-status-state" id="park-status-state"></p>
             <p class="park-status-next" id="park-status-next"></p>
+            <p class="park-status-alert" id="park-status-alert" hidden></p>
           </div>
           <p>This is based on the posted hours and doesn't show rain or other unplanned closures. The city posts those on its Field Conditions page, which lists Central Bark.</p>
           <p><a class="btn btn-small" href="https://cityofirvine.gov/athletics-sports/field-conditions" target="_blank" rel="noopener">Check today's status</a></p>
@@ -445,12 +446,49 @@
       }
       if (pill) {
         pill.classList.toggle("is-open", s.open);
-        document.getElementById("status-pill-text").textContent = s.short;
+        if (!pill.classList.contains("has-alert")) document.getElementById("status-pill-text").textContent = s.short;
         pill.title = "Central Bark is " + (s.open ? "open now. " : "closed now. ") + s.next + ". Based on posted hours; check the city for rain closures.";
       }
     };
     update();
     setInterval(update, 60000);
+
+    // National Weather Service warnings for the park's location (api.weather.gov, free, no key).
+    // A warning doesn't mean the city has closed the park, so we only flag it and point to the city.
+    const NWS_POINT = "33.6650,-117.7400"; // Central Bark, 6405 Oak Canyon
+    const alertEl = document.getElementById("park-status-alert");
+    const showAlert = (alerts) => {
+      const on = alerts.length > 0;
+      if (box) box.classList.toggle("has-alert", on);
+      if (pill) pill.classList.toggle("has-alert", on);
+      if (alertEl) {
+        alertEl.hidden = !on;
+        alertEl.textContent = "";
+        if (on) {
+          const until = t => t ? " until " + new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(t)).replace(":00", "").replace("AM", "a.m.").replace("PM", "p.m.") : "";
+          const list = alerts.map(a => a.event + until(a.ends || a.expires)).join("; ");
+          alertEl.append("Weather: " + list.replace(/\.?$/, ".") + " The city may close the park for storms, so check before you go. ");
+          const more = Object.assign(document.createElement("a"), { href: "https://forecast.weather.gov/MapClick.php?lat=33.665&lon=-117.74", target: "_blank", rel: "noopener", textContent: "National Weather Service details" });
+          alertEl.append(more);
+        }
+      }
+      if (pill && on) document.getElementById("status-pill-text").textContent = alerts[0].event;
+    };
+    const checkWeather = () => {
+      fetch("https://api.weather.gov/alerts/active?point=" + NWS_POINT, { headers: { Accept: "application/geo+json" } })
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(d => {
+          const seen = new Set();
+          const alerts = (d.features || []).map(f => f.properties)
+            .filter(a => a && a.status === "Actual" && (/Warning$/.test(a.event) || a.severity === "Severe" || a.severity === "Extreme"))
+            .filter(a => !seen.has(a.event) && seen.add(a.event));
+          showAlert(alerts);
+        })
+        .catch(() => {}); // If the weather service can't be reached, just show the posted hours.
+    };
+    window.centralBarkShowAlert = showAlert;
+    checkWeather();
+    setInterval(() => { checkWeather(); }, 10 * 60000);
   }
 }
 </script>
