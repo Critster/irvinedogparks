@@ -455,7 +455,9 @@
 
     // National Weather Service warnings for the park's location (api.weather.gov, free, no key).
     // A warning doesn't mean the city has closed the park, so we only flag it and point to the city.
-    const NWS_POINT = "33.6650,-117.7400"; // Central Bark, 6405 Oak Canyon
+    const NWS_POINT = "33.67687,-117.76542"; // Central Bark, 6405 Oak Canyon
+    const [nwsLat, nwsLon] = NWS_POINT.split(",");
+    const nwsDetailsUrl = `https://forecast.weather.gov/MapClick.php?lat=${nwsLat}&lon=${nwsLon}`;
     const alertEl = document.getElementById("park-status-alert");
     const showAlert = (alerts) => {
       const on = alerts.length > 0;
@@ -468,7 +470,7 @@
           const until = t => t ? " until " + new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(t)).replace(":00", "").replace("AM", "a.m.").replace("PM", "p.m.") : "";
           const list = alerts.map(a => a.event + until(a.ends || a.expires)).join("; ");
           alertEl.append("Weather: " + list.replace(/\.?$/, ".") + " The city may close the park for storms, so check before you go. ");
-          const more = Object.assign(document.createElement("a"), { href: "https://forecast.weather.gov/MapClick.php?lat=33.665&lon=-117.74", target: "_blank", rel: "noopener", textContent: "National Weather Service details" });
+          const more = Object.assign(document.createElement("a"), { href: nwsDetailsUrl, target: "_blank", rel: "noopener", textContent: "National Weather Service details" });
           alertEl.append(more);
         }
       }
